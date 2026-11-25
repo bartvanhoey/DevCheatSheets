@@ -69,6 +69,7 @@
 | `SHIFT+ALT+F12`                     | Find all References                                                                              |
 | `ALT+F5`                            | Starting Live Server                                                                             |
 | `SHIFT+ALT+F5`                      | Stopping Live Server                                                                             |
+| `CTRL+SHIFT+V`                      | Toggle Markdown preview/Edit Markdown                                                            |
 
 ## My Favorite VsCode Extensions
 
