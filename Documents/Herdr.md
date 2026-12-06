@@ -14,6 +14,23 @@ herdr
 # Press ctrl+b, release, then press q
 ```
 
+## Fix: Claude sessions are gone after closing the terminal (WSL)
+
+Two things combine here:
+
+1. **Closing the terminal shuts down WSL, and the herdr server goes with it.** The client detaches as expected, but about 15 seconds later the server logs `headless server exiting`. Once no Windows terminal is connected, WSL stops its virtual machine after a short idle time, killing every process (herdr and Claude included). A very low herdr PID the next morning (e.g. ~595) shows WSL booted again. This is WSL behaviour, not a herdr bug: herdr's live persistence (Claude keeps running) only works while the server process stays alive.
+2. **After a restart herdr only restores the layout, because the Claude integration isn't installed.** The saved session file holds workspaces, tabs, panes and working folders, but no Claude session IDs. The integration adds a hook that tells herdr each Claude session's ID when it starts. With it, herdr runs `claude --resume <id>` in each pane after a restart (on by default via `[session] resume_agents_on_restore`). Without it, the panes come back as plain shells.
+
+Fix: install the Claude integration (run it in a shell tab):
+
+```bash
+# Check which integrations are installed (shows "claude: not installed" when missing)
+herdr integration status
+
+# Install the Claude integration
+herdr integration install claude
+```
+
 ## How to reload the Herdr config
 
 After editing `config.toml`, apply the changes without restarting herdr or its panes:
