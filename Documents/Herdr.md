@@ -109,7 +109,7 @@ Main sections: `[keys]`, `[theme]`, `[ui]`, `[terminal]`, `[worktrees]`, `[remot
 Herdr works with a config file. The file lives at:
 
 - Linux / macOS: `~/.config/herdr/config.toml`
-- Windows: `%APPDATA%\herdr\config.toml`
+- Windows: `C:\Users\<user-name>\AppData\Roaming\herdr\config.toml`
 
 ```toml
 # C:\Users\<YOUR_USERNAME>\AppData\Roaming\herdr\config.toml
@@ -192,6 +192,9 @@ focus_pane_left = "alt+l"
 focus_pane_down = "alt+d"
 focus_pane_up = "alt+u"
 focus_pane_right = "alt+r"
+
+# Alt+/: split the active pane, new pane opens on the right
+split_vertical = "alt+/"
 
 # Close the active pane
 close_pane = "alt+x"
